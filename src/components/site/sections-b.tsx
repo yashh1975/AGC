@@ -3,8 +3,8 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Arrow, GoldLink, Reveal, Section, SectionHeading } from "./primitives";
 import { GoldParticles } from "./GoldParticles";
 import { howItWorks } from "@/lib/site";
-import goldBar from "@/assets/gold-bar.png";
-import chain from "@/assets/jewel-chain.png";
+import goldBar from "@/assets/gold-bar.webp";
+import chain from "@/assets/jewel-chain.webp";
 
 export function HowItWorks() {
   const ref = useRef<HTMLDivElement>(null);
@@ -117,6 +117,7 @@ export function XRFTesting() {
               width={1024}
               height={1024}
               loading="lazy"
+              decoding="async"
               className="h-32 xs:h-40 sm:h-48 w-auto object-contain opacity-95 drop-shadow-[0_25px_45px_rgba(0,0,0,0.85)] z-0"
             />
 
@@ -228,6 +229,7 @@ export function Valuation() {
               width={1024}
               height={1024}
               loading="lazy"
+              decoding="async"
               className="mx-auto h-24 sm:h-28 w-auto object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.45)]"
             />
             <p className="relative mt-4 sm:mt-6 font-display text-2xl sm:text-3xl font-bold text-ivory drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">

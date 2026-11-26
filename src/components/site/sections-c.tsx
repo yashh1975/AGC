@@ -3,9 +3,9 @@ import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { BadgeCheck, Gauge, MapPin, ShieldCheck, Truck } from "lucide-react";
 import { Arrow, GoldLink, Reveal, Section, SectionHeading } from "./primitives";
 import { GoldParticles } from "./GoldParticles";
-import { whyUs } from "@/lib/site";
-import necklace from "@/assets/jewel-necklace.png";
-import earrings from "@/assets/jewel-earrings.png";
+import { serviceAreas, whyUs } from "@/lib/site";
+import necklace from "@/assets/jewel-necklace.webp";
+import earrings from "@/assets/jewel-earrings.webp";
 
 export function PledgedGold() {
   return (
@@ -24,6 +24,7 @@ export function PledgedGold() {
             width={1024}
             height={1024}
             loading="lazy"
+            decoding="async"
             className="relative z-10 absolute inset-0 m-auto h-[60%] sm:h-[70%] w-auto object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.95)] drop-shadow-[0_0_30px_rgba(0,0,0,0.9)] drop-shadow-[0_0_60px_rgba(0,0,0,0.85)]"
           />
         </div>
@@ -72,7 +73,7 @@ export function RepledgeGold() {
                 variant="gold"
                 className="touch-manipulation text-xs px-5 py-3 font-bold"
               >
-                Enquire Now <Arrow />
+                Compare Re-Pledge Options <Arrow />
               </GoldLink>
             </div>
           </Reveal>
@@ -96,6 +97,7 @@ export function RepledgeGold() {
             width={1024}
             height={1024}
             loading="lazy"
+            decoding="async"
             className="relative z-10 absolute inset-0 m-auto h-[55%] sm:h-[65%] w-auto object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.95)] drop-shadow-[0_0_30px_rgba(0,0,0,0.9)] drop-shadow-[0_0_60px_rgba(0,0,0,0.85)]"
           />
         </motion.div>
@@ -260,5 +262,108 @@ export function YearsExperience() {
         </p>
       </div>
     </section>
+  );
+}
+
+const serviceComparison = [
+  {
+    service: "Sell Gold for Cash",
+    bestFor: "Selling 22K/24K hallmarked or non-hallmarked gold",
+    requirement: "Govt. photo ID & address proof",
+    settlement: "Instant IMPS / NEFT / UPI or cash",
+    obligation: "Zero obligation to sell",
+  },
+  {
+    service: "Release Pledged Gold",
+    bestFor: "Clearing active bank or NBFC gold loans",
+    requirement: "Pledge ticket / loan statement + ID",
+    settlement: "Loan payoff + spot balance payout",
+    obligation: "Decline offer freely if unsatisfied",
+  },
+  {
+    service: "Re-Pledge Gold",
+    bestFor: "Lowering interest or increasing loan value",
+    requirement: "Gold assessment + ID verification",
+    settlement: "Transparent re-pledge terms",
+    obligation: "Full terms disclosed upfront",
+  },
+  {
+    service: "Mobile Gold Service",
+    bestFor: "Doorstep evaluation across 7 Karnataka cities",
+    requirement: "Scheduled visit + photo ID",
+    settlement: "On-the-spot XRF check & bank transfer",
+    obligation: "Tested live in front of you",
+  },
+] as const;
+
+export function ServiceAreas() {
+  return (
+    <Section id="service-areas" labelledBy="areas-title" className="veil">
+      <div aria-hidden className="absolute inset-0 grain" />
+      <div className="relative mx-auto max-w-6xl">
+        <SectionHeading
+          align="center"
+          eyebrow="Karnataka Coverage"
+          title={
+            <span id="areas-title">
+              Where does Anjaneya Gold Company serve across{" "}
+              <span className="text-gold-metal">Karnataka?</span>
+            </span>
+          }
+          copy="Visit our Nandini Layout, Bengaluru branch or schedule our doorstep Mobile Gold Service and pledged gold release across seven Karnataka regions."
+        />
+
+        <div className="mt-10 sm:mt-14 grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          {serviceAreas.map((area, i) => (
+            <motion.article
+              key={area.city}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: (i % 3) * 0.06, duration: 0.5 }}
+              className="glass-panel rounded-2xl p-5 sm:p-6 shadow-xl"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="rounded border border-gold/30 bg-gold/15 px-2.5 py-0.5 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-gold">
+                  {area.badge}
+                </span>
+                <span className="font-mono text-xs font-bold text-gold/60">0{i + 1}</span>
+              </div>
+              <h3 className="mt-2.5 font-display text-base sm:text-lg font-bold uppercase tracking-[0.06em] text-ivory">
+                {area.displayName}
+              </h3>
+            </motion.article>
+          ))}
+        </div>
+
+        {/* Service Comparison Table */}
+        <div className="mt-10 sm:mt-14 glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-gold/30 text-[0.68rem] uppercase tracking-[0.14em] text-gold">
+                  <th className="py-2.5 pr-4 font-bold">Service</th>
+                  <th className="py-2.5 pr-4 font-bold">Best For</th>
+                  <th className="py-2.5 pr-4 font-bold">Requirement</th>
+                  <th className="py-2.5 pr-4 font-bold">Settlement</th>
+                  <th className="py-2.5 font-bold">Policy</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gold/15 text-ivory/85">
+                {serviceComparison.map((row) => (
+                  <tr key={row.service}>
+                    <td className="py-3 pr-4 font-semibold text-ivory">{row.service}</td>
+                    <td className="py-3 pr-4">{row.bestFor}</td>
+                    <td className="py-3 pr-4">{row.requirement}</td>
+                    <td className="py-3 pr-4">{row.settlement}</td>
+                    <td className="py-3 text-gold-light/90">{row.obligation}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </Section>
   );
 }

@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Arrow, GoldLink } from "./primitives";
 import { navLinks, business } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import logo from "@/assets/logo.jpg";
+import logo from "@/assets/logo-128.webp";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -86,8 +86,9 @@ export function Navbar() {
             <img
               src={logo}
               alt="Anjaneya Gold Company logo"
-              width={453}
-              height={453}
+              width={128}
+              height={128}
+              decoding="async"
               className="h-9 w-9 sm:h-10 sm:w-10 rounded-full object-cover ring-1 ring-gold/50 shadow-[0_0_12px_rgba(212,175,55,0.4)]"
             />
             {/* Desktop Brand Text */}
@@ -167,8 +168,9 @@ export function Navbar() {
                 <img
                   src={logo}
                   alt="Anjaneya Gold Company logo"
-                  width={453}
-                  height={453}
+                  width={128}
+                  height={128}
+                  decoding="async"
                   className="h-10 w-10 rounded-full object-cover ring-1 ring-gold/50"
                 />
                 <span className="font-display text-xs xs:text-sm font-bold uppercase tracking-[0.14em] text-ivory">

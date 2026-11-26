@@ -4,7 +4,7 @@ import { ChevronDown, Mail, MapPin, MessageCircle, Phone, X } from "lucide-react
 import { Arrow, GoldLink, Section, SectionHeading } from "./primitives";
 import { business, faqs, mapsDirections, mapsEmbed, testimonials, whatsappHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import logo from "@/assets/logo.jpg";
+import logo from "@/assets/logo-128.webp";
 
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
@@ -40,22 +40,18 @@ export function FAQ() {
                     />
                   </button>
                 </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen ? (
-                    <motion.div
-                      id={`faq-panel-${i}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="px-6 pb-6 text-sm leading-relaxed text-ivory/85 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
-                        {f.a}
-                      </p>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
+                <motion.div
+                  id={`faq-panel-${i}`}
+                  initial={false}
+                  animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  aria-hidden={!isOpen}
+                  className="overflow-hidden"
+                >
+                  <p className="px-6 pb-6 text-sm leading-relaxed text-ivory/85 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+                    {f.a}
+                  </p>
+                </motion.div>
               </li>
             );
           })}
@@ -155,8 +151,10 @@ export function QuoteAndContact() {
                 <img
                   src={logo}
                   alt="Anjaneya Gold Company logo"
-                  width={453}
-                  height={453}
+                  width={128}
+                  height={128}
+                  loading="lazy"
+                  decoding="async"
                   className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover shadow-[var(--glow-gold)] ring-2 ring-gold/40 shrink-0"
                 />
                 <div>
@@ -303,16 +301,17 @@ export function Footer() {
         <img
           src={logo}
           alt="Anjaneya Gold Company logo"
-          width={453}
-          height={453}
+          width={128}
+          height={128}
           loading="lazy"
+          decoding="async"
           className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover ring-2 ring-gold/40 shadow-[var(--glow-gold)]"
         />
 
         {/* Company Name */}
-        <h3 className="mt-3.5 sm:mt-4 font-display text-lg xs:text-xl sm:text-2xl font-bold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-ivory drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
+        <p className="mt-3.5 sm:mt-4 font-display text-lg xs:text-xl sm:text-2xl font-bold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-ivory drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
           {business.name}
-        </h3>
+        </p>
 
         {/* Subname / Tagline */}
         <p className="mt-0.5 sm:mt-1 font-display text-sm sm:text-lg text-gold-metal font-medium drop-shadow-[0_3px_12px_rgba(0,0,0,0.95)]">

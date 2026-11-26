@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GoldParticles } from "./GoldParticles";
-import ring from "@/assets/jewel-ring.png";
-import necklace from "@/assets/jewel-necklace.png";
-import bangle from "@/assets/jewel-bangle.png";
-import earrings from "@/assets/jewel-earrings.png";
-import chain from "@/assets/jewel-chain.png";
-import goldBar from "@/assets/gold-bar.png";
-import handsReceive from "@/assets/hands-receive-cash.png";
+import ring from "@/assets/jewel-ring.webp";
+import necklace from "@/assets/jewel-necklace.webp";
+import bangle from "@/assets/jewel-bangle.webp";
+import earrings from "@/assets/jewel-earrings.webp";
+import chain from "@/assets/jewel-chain.webp";
+import goldBar from "@/assets/gold-bar.webp";
+import handsReceive from "@/assets/hands-receive-cash.webp";
 
 /**
  * Master scroll-driven cinematic gold journey:

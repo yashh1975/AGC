@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import { Arrow, GoldLink, Reveal, Section, SectionHeading } from "./primitives";
 import { services, trustBar, type ServiceKey } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import necklace from "@/assets/jewel-necklace.png";
-import ring from "@/assets/jewel-ring.png";
-import bangle from "@/assets/jewel-bangle.png";
-import earrings from "@/assets/jewel-earrings.png";
-import chain from "@/assets/jewel-chain.png";
+import necklace from "@/assets/jewel-necklace.webp";
+import ring from "@/assets/jewel-ring.webp";
+import bangle from "@/assets/jewel-bangle.webp";
+import earrings from "@/assets/jewel-earrings.webp";
+import chain from "@/assets/jewel-chain.webp";
 
 const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
@@ -37,7 +38,27 @@ export function TrustBar() {
   );
 }
 
+const brandFeatures = [
+  {
+    title: "German XRF Purity Testing",
+    desc: "Accurate spectroscopic purity analysis for 22K and 24K gold with 100% non-destructive precision.",
+    badge: "German Tech",
+  },
+  {
+    title: "Live Spot Market Rates",
+    desc: "100% transparent gold valuation directly linked to real-time market gold prices with no hidden cuts.",
+    badge: "Fair Price",
+  },
+  {
+    title: "Instant Bank IMPS / RTGS Settlement",
+    desc: "Immediate fund transfer into your bank account or cash handover on the spot after verification.",
+    badge: "Instant Transfer",
+  },
+] as const;
+
 export function BrandIntro() {
+  const [openFeat, setOpenFeat] = useState<number | null>(null);
+
   return (
     <Section id="about" labelledBy="about-title" className="veil">
       <div aria-hidden className="absolute inset-0 grain" />
@@ -52,15 +73,7 @@ export function BrandIntro() {
                   More than gold. <span className="text-gold-metal">A trusted process.</span>
                 </span>
               }
-              copy="Every piece of gold carries value. Our job is to help you understand that value through a professional and transparent process."
             />
-            <Reveal delay={0.15}>
-              <p className="mt-4 sm:mt-6 text-xs sm:text-sm leading-relaxed text-ivory/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-                For over two decades we have served customers across Bangalore, Karnataka — buying
-                gold at current market prices, releasing pledged gold, re-pledging and offering a
-                convenient mobile service.
-              </p>
-            </Reveal>
           </div>
           <Reveal delay={0.25} className="mt-6 sm:mt-8">
             <div className="flex flex-wrap gap-2.5 sm:gap-3">
@@ -84,46 +97,62 @@ export function BrandIntro() {
 
         {/* Feature Cards Column */}
         <div className="flex flex-col justify-between gap-3 sm:gap-4 h-full">
-          {[
-            {
-              title: "German XRF Purity Testing",
-              desc: "Accurate spectroscopic purity analysis for 22K and 24K gold with 100% non-destructive precision.",
-              badge: "German Tech",
-            },
-            {
-              title: "Live Spot Market Rates",
-              desc: "100% transparent gold valuation directly linked to real-time market gold prices with no hidden cuts.",
-              badge: "Fair Price",
-            },
-            {
-              title: "Instant Bank IMPS / RTGS Settlement",
-              desc: "Immediate fund transfer into your bank account or cash handover on the spot after verification.",
-              badge: "Instant Transfer",
-            },
-          ].map((feat, i) => (
-            <motion.div
-              key={feat.title}
-              /* Mobile: opacity only — no X translate to avoid layout reflow */
-              initial={{ opacity: 0, x: isMobile ? 0 : 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: isMobile ? 0 : i * 0.1, duration: 0.5 }}
-              className="flex-1 flex flex-col justify-center rounded-xl border border-gold/20 bg-[rgba(18,3,0,0.82)] p-4 sm:p-5 transition-all hover:border-gold/50 shadow-xl"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-[0.58rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.18em] text-gold bg-gold/15 border border-gold/30 px-2.5 py-0.5 rounded">
-                  {feat.badge}
-                </span>
-                <span className="font-mono text-xs font-bold text-gold/60">0{i + 1}</span>
-              </div>
-              <h4 className="mt-2 font-display text-sm sm:text-base font-bold uppercase tracking-[0.06em] text-ivory drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-                {feat.title}
-              </h4>
-              <p className="mt-1 text-xs leading-relaxed text-ivory/80 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
-                {feat.desc}
-              </p>
-            </motion.div>
-          ))}
+          {brandFeatures.map((feat, i) => {
+            const isOpen = openFeat === i;
+            return (
+              <motion.div
+                key={feat.title}
+                /* Mobile: opacity only — no X translate to avoid layout reflow */
+                initial={{ opacity: 0, x: isMobile ? 0 : 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: isMobile ? 0 : i * 0.1, duration: 0.5 }}
+                className="flex-1 flex"
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenFeat(isOpen ? null : i)}
+                  className={cn(
+                    "w-full flex flex-col justify-center rounded-xl border p-4 sm:p-5 text-left transition-all shadow-xl cursor-pointer touch-manipulation",
+                    isOpen
+                      ? "border-gold/60 bg-[rgba(18,3,0,0.92)] shadow-[var(--glow-gold)]"
+                      : "border-gold/20 bg-[rgba(18,3,0,0.82)] hover:border-gold/50",
+                  )}
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <span className="text-[0.58rem] sm:text-[0.6rem] font-mono uppercase tracking-[0.18em] text-gold bg-gold/15 border border-gold/30 px-2.5 py-0.5 rounded">
+                      {feat.badge}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs font-bold text-gold/60">0{i + 1}</span>
+                      <ChevronDown
+                        aria-hidden
+                        className={cn(
+                          "h-4 w-4 text-gold/80 transition-transform duration-300",
+                          isOpen && "rotate-180",
+                        )}
+                      />
+                    </div>
+                  </div>
+                  <h3 className="mt-2 font-display text-sm sm:text-base font-bold uppercase tracking-[0.06em] text-ivory drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
+                    {feat.title}
+                  </h3>
+                  <motion.div
+                    initial={false}
+                    animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    aria-hidden={!isOpen}
+                    className="overflow-hidden"
+                  >
+                    <p className="pt-1.5 text-xs leading-relaxed text-ivory/80 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+                      {feat.desc}
+                    </p>
+                  </motion.div>
+                </button>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </Section>
@@ -186,19 +215,19 @@ export function Services() {
                         {s.title}
                       </h3>
                     </div>
-                    <AnimatePresence initial={false}>
-                      {isActive ? (
-                        <motion.p
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3 }}
-                          className="overflow-hidden pl-7 sm:pl-9 pt-2.5 sm:pt-3 text-xs sm:text-sm leading-relaxed text-ivory/80 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]"
-                        >
-                          {s.copy}
-                        </motion.p>
-                      ) : null}
-                    </AnimatePresence>
+                    <motion.div
+                      initial={false}
+                      animate={
+                        isActive ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }
+                      }
+                      transition={{ duration: 0.3 }}
+                      aria-hidden={!isActive}
+                      className="overflow-hidden"
+                    >
+                      <p className="pl-7 sm:pl-9 pt-2.5 sm:pt-3 text-xs sm:text-sm leading-relaxed text-ivory/80 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">
+                        {s.copy}
+                      </p>
+                    </motion.div>
                   </button>
                 </li>
               );
@@ -227,6 +256,7 @@ export function Services() {
                   width={1024}
                   height={1024}
                   loading="lazy"
+                  decoding="async"
                   className="relative z-10 h-36 sm:h-56 w-auto object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.95)] drop-shadow-[0_0_30px_rgba(0,0,0,0.9)] drop-shadow-[0_0_60px_rgba(0,0,0,0.85)]"
                 />
                 <GoldLink

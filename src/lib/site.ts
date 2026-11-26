@@ -77,7 +77,7 @@ export const services: {
     index: "02",
     title: "Release Your Pledged Gold",
     copy: "Get assistance with releasing pledged gold through document verification, authentication and a transparent process.",
-    cta: "Learn More",
+    cta: "Explore Gold Release",
     steps: ["Pledged Gold", "Documentation", "Verification", "Release", "Transaction"],
   },
   {

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Arrow, GoldLink } from "./primitives";
 import { business } from "@/lib/site";
-import logo from "@/assets/logo.jpg";
+import logo from "@/assets/logo-256.webp";
 
 /**
  * Hero section styled exactly like the reference image:
@@ -45,8 +45,8 @@ export function Hero() {
         <img
           src={logo}
           alt="Anjaneya Gold Company logo"
-          width={453}
-          height={453}
+          width={256}
+          height={256}
           fetchPriority="high"
           loading="eager"
           decoding="async"
