@@ -219,8 +219,8 @@ export const faqs = [
     a: "Our mobile gold team travels directly to your location with portable German XRF testing equipment. We coordinate directly with your local bank or financier branch to clear the outstanding loan amount, safely release your gold jewellery, verify purity and weight on the spot, and transfer the remaining cash balance directly to your bank account immediately.",
   },
   {
-    q: "Is Anjaneya Gold Company also known as AGC or Anjaneya Gold?",
-    a: "Yes, Anjaneya Gold Company is widely known as AGC and Anjaneya Gold. With over 20 years of experience across Karnataka, we are recognized for honest gold valuation, zero service charges, certified German XRF 99% purity testing, and instant digital payment transfers.",
+    q: "Is Anjaneya Gold Company also known as AGC, Anjaneya Company, or Anjaneya Gold?",
+    a: "Yes, Anjaneya Gold Company is widely known as AGC, Anjaneya, Anjaneya Gold, and Anjaneya Company. Recognized among the most trusted gold buyers and gold company specialists across Bengaluru and Karnataka for over 20 years, we deliver honest gold valuation, zero service charges, certified German XRF 99% purity testing, and instant digital payment transfers.",
   },
   {
     q: "Is Anjaneya Gold Company affiliated with 'Anjaneya Gold Point'?",

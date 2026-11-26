@@ -310,7 +310,7 @@ export function ServiceAreas() {
               <span className="text-gold-metal">Karnataka?</span>
             </span>
           }
-          copy="Visit our Nandini Layout, Bengaluru branch or schedule our doorstep Mobile Gold Service and pledged gold release across seven Karnataka regions."
+          copy="Visit our Nandini Layout, Bengaluru branch—trusted gold buyers in Karnataka—or schedule our doorstep Mobile Gold Service and pledged gold release across seven regions."
         />
 
         <div className="mt-10 sm:mt-14 grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
